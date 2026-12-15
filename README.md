@@ -14,6 +14,7 @@ Beyond AI model routing — direct GPU inference built for coding agents and pro
 
 ## Start here
 
+- [Model catalog CLI](https://github.com/hostlinku/hostlinku-model-catalog) — Compare live USD pricing and capabilities across Dedicated and Performance models without an API key.
 - [Python quickstart](https://github.com/hostlinku/hostlinku-python-quickstart) — List active models and send your first API request with zero dependencies.
 - [OpenCode starter](https://github.com/hostlinku/hostlinku-opencode-starter) — Generate a custom OpenCode provider configuration from your Hostlinku API key.
 - [Streaming chat demo](https://github.com/hostlinku/hostlinku-streaming-chat) — Minimal Node.js SSE streaming demo keeping your API key server-side.
