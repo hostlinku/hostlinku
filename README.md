@@ -3,7 +3,7 @@
 **A faster inference stack for the agentic era.**
 Beyond AI model routing — direct GPU inference built for coding agents and production workloads.
 
-[Website](https://hostlinku.com/) · [Models & Pricing](https://hostlinku.com/pricing) · [Documentation](https://docs.hostlinku.com/) · [Console](https://console.hostlinku.com/) · [Status](https://status.hostlinku.com/)
+[Website](https://hostlinku.com/) · [Models & Pricing](https://hostlinku.com/pricing) · [Documentation](https://docs.hostlinku.com/) · [Console](https://console.hostlinku.cloud/) · [Status](https://status.hostlinku.com/)
 
 ## Why Hostlinku
 
