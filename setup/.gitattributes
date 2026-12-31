@@ -1,0 +1,5 @@
+*.sh text eol=lf
+*.ps1 text eol=lf
+Dockerfile text eol=lf
+default.conf text eol=lf
+hostlinku/* text eol=lf

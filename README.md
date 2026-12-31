@@ -46,6 +46,7 @@ Hostlinku also supports Anthropic Messages and Responses API workflows. See the 
 
 | Repository | Purpose |
 | --- | --- |
+| [Setup installers](./setup) | Public installers for OpenCode, Claude Code, Codex, OpenClaw, Hermes Agent, and Pi. |
 | [OpenCode starter](https://github.com/hostlinku/hostlinku-opencode-starter) | OpenCode plugin and configuration generator using Hostlinku Base Prices. |
 | [Model catalog CLI](https://github.com/hostlinku/hostlinku-model-catalog) | Compare live pricing, capabilities, and limits across all service modes without an API key. |
 | [Python quickstart](https://github.com/hostlinku/hostlinku-python-quickstart) | List models and send your first API request using only the Python standard library. |
