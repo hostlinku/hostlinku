@@ -1,0 +1,80 @@
+name: Setup installers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "setup/**"
+      - ".github/workflows/setup-test.yml"
+  pull_request:
+    paths:
+      - "setup/**"
+      - ".github/workflows/setup-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shell-and-catalog:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: setup
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript
+        run: |
+          node --check catalog.test.mjs
+          node --check test.mjs
+          node --check hostlinku/index.js
+          node --check hostlinku/models.js
+      - name: Check Bash syntax
+        run: bash -n opencode.sh claudecode.sh codex.sh openclaw.sh hermes.sh pi.sh openclaw.test.sh
+      - name: Run catalog tests
+        run: node --test catalog.test.mjs
+
+  powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell installers
+        shell: pwsh
+        run: |
+          Get-ChildItem -LiteralPath ./setup -Filter *.ps1 | ForEach-Object {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Error "$($_.Extent.File): $($_.Message)" }
+              exit 1
+            }
+          }
+
+  distribution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build distribution image
+        run: docker build -t hostlinku-setup:test ./setup
+      - name: Start test container
+        run: docker run --rm -d --name hostlinku-setup-test -p 127.0.0.1:18457:80 hostlinku-setup:test
+      - name: Run HTTP integration tests
+        working-directory: setup
+        env:
+          SETUP_URL: http://127.0.0.1:18457
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS "$SETUP_URL/" >/dev/null; then break; fi
+            sleep 1
+          done
+          node --test test.mjs
+      - name: Stop test container
+        if: always()
+        run: docker stop hostlinku-setup-test

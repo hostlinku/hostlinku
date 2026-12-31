@@ -1,0 +1,11 @@
+{
+  "name": "hostlinku",
+  "version": "1.0.0",
+  "description": "Hostlinku provider for OpenClaw",
+  "private": true,
+  "type": "module",
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "compat": { "pluginApi": ">=2026.12.20" }
+  }
+}
