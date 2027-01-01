@@ -8,9 +8,9 @@ OpenAI- and Anthropic-compatible inference APIs for coding agents and production
 
 ## One API, three service modes
 
-- **Priority** — high-throughput GPU inference for latency-sensitive coding and agentic workflows.
-- **Performance** — resilient inference with automatic failover for production workloads.
-- **Serverless** — on-demand capacity for variable traffic and background jobs.
+- **Priority** | high-throughput GPU inference for latency-sensitive coding and agentic workflows.
+- **Performance** | resilient inference with automatic failover for production workloads.
+- **Serverless** | on-demand capacity for variable traffic and background jobs.
 
 Use one Hostlinku API key and choose from the models returned by `/v1/models`. The selected model determines its available service mode.
 
